@@ -1,0 +1,34 @@
+# Local development only. `docker compose up --build` starts the API and a Postgres.
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: stagetrack
+      POSTGRES_PASSWORD: stagetrack
+      POSTGRES_DB: stagetrack
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U stagetrack"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  api:
+    build: ./backend
+    environment:
+      DATABASE_URL: postgresql+psycopg://stagetrack:stagetrack@db:5432/stagetrack
+      JWT_SECRET: local-docker-secret-change-me-32-chars
+      CORS_ORIGINS: http://localhost:5173
+      AUTO_CREATE: "1"
+      ENVIRONMENT: development
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  pgdata:

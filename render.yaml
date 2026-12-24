@@ -1,0 +1,32 @@
+# Render Blueprint — https://render.com/docs/blueprint-spec
+# The free web service sleeps after 15 minutes; /health is the wake-up endpoint.
+services:
+  - type: web
+    name: stagetrack-api
+    runtime: python
+    rootDir: backend
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.7"
+      - key: ENVIRONMENT
+        value: production
+      - key: AUTO_CREATE
+        value: "0"
+      - key: JWT_MINUTES
+        value: "120"
+      # Set these three in the Render dashboard (sync: false = prompted on deploy).
+      - key: DATABASE_URL
+        sync: false
+      - key: CORS_ORIGINS
+        sync: false
+      - key: GITHUB_TOKEN
+        sync: false
+      - key: ADMIN_TOKEN
+        sync: false
+      # Render generates a strong secret on first deploy.
+      - key: JWT_SECRET
+        generateValue: true

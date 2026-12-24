@@ -1,0 +1,6 @@
+[
+  { "ecole": "USTHB", "ville": "Alger", "specialite": "Informatique" },
+  { "ecole": "ESI", "ville": "Alger", "specialite": "Sécurité Informatique" },
+  { "ecole": "Ecole Supérieure en Informatique - ESI", "ville": "Alger", "specialite": "Data Science" },
+  { "ecole": "Université de Constantine 2", "ville": "Constantine", "specialite": "Génie Logiciel" }
+]
